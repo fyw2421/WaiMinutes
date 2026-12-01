@@ -16,10 +16,15 @@ class HuffmanCode{
 public:
     HuffmanCode():mpHuffmanTree(nullptr){}
     ~HuffmanCode(){
-        if( mpHuffmanTree )
+        if( mpHuffmanTree ){
             delete[] mpHuffmanTree;
             mpHuffmanTree = nullptr;
+        }
     }
+    // 本类持有一块裸数组的所有权：默认拷贝只复制指针，两个对象析构时会对同一块
+    // 内存 delete[] 两次（double free）。这里显式禁用，需要拷贝时再自己实现深拷贝。
+    HuffmanCode(const HuffmanCode &) = delete;
+    HuffmanCode &operator=(const HuffmanCode &) = delete;
     void code(string codedStr);
     void code(int weightArr[],string strCode,int nStrCodeCount);
     void decode(string encodeStr);
@@ -119,7 +124,7 @@ void HuffmanCode::__count(int *&weightArr,string &strCode,int &nStrCodeCount,str
     }
 
     nStrCodeCount = weightCodeMap.size();
-    if( weightArr ) { delete weightArr; }
+    if( weightArr ) { delete[] weightArr; }   // 与下面的 new int[] 配对，不能用标量 delete
     weightArr = new int[ nStrCodeCount ];
     int *p = weightArr;
     for( auto it = weightCodeMap.begin() ; it != weightCodeMap.end() ; it++){

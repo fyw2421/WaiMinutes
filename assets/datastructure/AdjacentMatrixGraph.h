@@ -20,6 +20,10 @@ class AdjacentMatrixGraph{
 public:
     AdjacentMatrixGraph();
     ~AdjacentMatrixGraph();
+    // 成员里是 vexs / edges / mVisited 三块裸数组：默认拷贝只复制指针，
+    // 两个对象析构时会对同一块内存释放两次。显式禁用，需要拷贝时自己实现深拷贝。
+    AdjacentMatrixGraph(const AdjacentMatrixGraph &) = delete;
+    AdjacentMatrixGraph &operator=(const AdjacentMatrixGraph &) = delete;
 private:
     struct MGraph{
         string *vexs;
@@ -129,6 +133,13 @@ void AdjacentMatrixGraph::__createGraph(string szVexs[],string edgeHeadTailVex[]
 
         int loc1 = __locateVex(mGraph,edgeHeadTailVex[i][0]);
         int loc2 = __locateVex(mGraph,edgeHeadTailVex[i][1]);
+        // 任一顶点名不在 szVexs 里就跳过这条边并报出来。__locateVex 找不到时返回 -1，
+        // 直接拿去当下标会越界写；返回 0 则更糟——静默把边连到 0 号顶点上。
+        if( loc1 < 0 || loc2 < 0 ){
+            cout<<"skip edge "<<edgeHeadTailVex[i][0]<<" -> "<<edgeHeadTailVex[i][1]
+                <<" : vertex not found"<<endl;
+            continue;
+        }
         mGraph.edges[loc1][loc2] = 1;
         if( eGraphType == UDG )
             mGraph.edges[loc2][loc1] = 1;
@@ -143,7 +154,9 @@ int AdjacentMatrixGraph::__locateVex(MGraph mGraph,string vex){
         if( mGraph.vexs[ i ] == vex )
             return i;
     }
-    return 0;
+    // 未找到返回 -1。不能返回 0：0 是合法下标，调用方（__createGraph）会把
+    // 「顶点名写错」的边静默连到 0 号顶点上，且全程没有任何报错。
+    return -1;
 }
 
 int AdjacentMatrixGraph::__firstAdjVex(MGraph mGraph,int v){
@@ -182,31 +195,38 @@ void AdjacentMatrixGraph::__dfs(MGraph mGraph,int v){
 }
 
 void AdjacentMatrixGraph::__dfs_non_recursive(MGraph mGraph){
+    if( mGraph.vexnum <= 0 )
+        return;
     stack<int> vexStack;
     for( auto i = 0 ; i < mGraph.vexnum ; i++ )
         mVisited[ i ] = false;
-    vexStack.push(0);
-    mVisited[ 0 ] = true;
-    cout<<mGraph.vexs[0]<<" ";
-    while(!vexStack.empty()){
-        int v = vexStack.top();
-        int w = 0 ;
-        for( w = 0 ; w < mGraph.vexnum ; w++){
-            if( mVisited[ w ] == false && mGraph.edges[v][w] == 1 ){
-                mVisited[ w ] = true;
-                vexStack.push(w);
-                cout<<mGraph.vexs[ w ]<<" ";
-                break;
+    // 外层循环与递归版一致：非连通图要从每个未访问顶点重新起一轮，
+    // 否则只输出 0 号顶点所在的连通分量，与上面那行 "Recursive:" 的结果对不上。
+    for( int nStart = 0 ; nStart < mGraph.vexnum ; nStart++ ){
+        if( mVisited[ nStart ] )
+            continue;
+        mVisited[ nStart ] = true;
+        vexStack.push(nStart);
+        cout<<mGraph.vexs[ nStart ]<<" ";
+        while(!vexStack.empty()){
+            int v = vexStack.top();
+            int w = 0 ;
+            for( w = 0 ; w < mGraph.vexnum ; w++){
+                if( mVisited[ w ] == false && mGraph.edges[v][w] == 1 ){
+                    mVisited[ w ] = true;
+                    vexStack.push(w);
+                    cout<<mGraph.vexs[ w ]<<" ";
+                    break;
+                }
             }
+            if( w == mGraph.vexnum )
+                vexStack.pop();
         }
-        if( w == mGraph.vexnum )
-            vexStack.pop();
     }
 }
 void AdjacentMatrixGraph::__bfs(MGraph mGraph){
-    for( auto i = 0 ; i < mMatrixGraph.vexnum ; i++ )
+    for( auto i = 0 ; i < mGraph.vexnum ; i++ )
         mVisited[ i ] = false;
-    queue<int> vexQueue;
     for( auto v = 0 ; v < mGraph.vexnum ; v++){
         if( mVisited[ v ] == false){
             mVisited[ v ] = true;
@@ -230,7 +250,7 @@ void AdjacentMatrixGraph::__bfs(MGraph mGraph){
 
 void AdjacentMatrixGraph::__destroy(MGraph &mGraph){
     if( mGraph.vexs ){
-        delete mGraph.vexs;
+        delete[] mGraph.vexs;    // new string[] 分配，必须 delete[]：标量 delete 只析构首元素
         mGraph.vexs = nullptr;
     }
     for( auto i = 0 ; i < mGraph.vexnum ; i++ ){

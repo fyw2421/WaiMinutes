@@ -18,7 +18,7 @@
 # 二、目录结构
 
 ```
-content/            189 篇文章（11 个专题目录，46 篇是 leaf bundle，自带配图）
+content/            189 篇文章（11 个专题目录，47 篇是 leaf bundle，自带配图）
 assets/
   css/custom.css    站点全部自定义样式（背景、卡片、主题覆盖都在这里）
   covers/           79 张专题封面 SVG（与文章同名；TypeScript 68 章共用一张，Android 按总目录/起步/界面与架构/数据与工程四张，Java 按总目录/基础/进阶/实战四张）
@@ -104,8 +104,9 @@ themes/blowfish/    Blowfish 主题，已整目录提交进本仓库（不要修
 
 - 每篇专题文章带一张封面 SVG，放在 `assets/covers/`，与文章同名。
   **例外**：文章数量很多的系列（如 68 章的 TypeScript 教程）可全系列共用一张通用封面
-- **有配图的做成 leaf bundle**（目录自带 `index.md`，配图放同目录），没配图的用单文件 `.md`；目前 80 篇 leaf bundle
+- **有配图的做成 leaf bundle**（目录自带 `index.md`，配图放同目录），没配图的用单文件 `.md`；目前 47 篇 leaf bundle
 - 新增文章时：建目录或文件 + 放封面 SVG；专题 `_index.md` 的 `description` 是一句主题概述，不逐篇追加条目，仅在专题内容范围变化时更新（若改为多行条目：≤4 行、每行 ≤7 个汉字，对应窄屏两列卡片的 `min-height` 约束）
+- 入库流程（frontmatter、标题编号、封面配色、计数同步、构建验证）见 [AGENTS.md](AGENTS.md) 的「新文章入库清单」
 
 # 四、本地开发
 

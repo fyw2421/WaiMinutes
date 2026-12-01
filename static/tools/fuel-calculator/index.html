@@ -519,6 +519,9 @@ let latestForecast = null;
 let oilPriceTouched = false;
 // 调价窗口按年份缓存：日历能翻到任意年，但没必要一次全拉，翻回去也不再发请求。
 let scheduleCacheByYear = new Map();
+// 正在请求中的年份。缓存要等响应才写得进去，没有这份标记的话，
+// 翻月期间同一年的请求会重复发出（apizero 限流 1 req/s，只会白排队）。
+let scheduleInflight = new Set();
 // 未完成的加载请求数。CSS 里 .price-table.loading 会同时给「今日」和「下轮」
 // 两行上 shimmer，所以任一未完成都得保持 loading——原先只等 schedule 那条，
 // 会出现今日行数据还没到、闪烁却先停了。
@@ -802,6 +805,13 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
                 scheduleCacheByYear.get(targetYear).forEach(function(d) { adjustSchedule.add(d); });
                 return Promise.resolve();
             }
+            // 同一个年份的请求还在飞时不要再发一次：缓存只在成功后写入，
+            // 而翻月每 renderCalendar 一次就会调进来，apizero 又限流 1 req/s，
+            // 重复请求只会排进 apizeroQueue 空耗配额。
+            if (scheduleInflight.has(targetYear)) {
+                return Promise.resolve();
+            }
+            scheduleInflight.add(targetYear);
 
             return apizeroJSON('https://v1.apizero.cn/api/oil-price-forecast?action=schedule&year=' + targetYear)
                 .then(function(sj) {
@@ -822,7 +832,8 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
                         console.warn('schedule api unexpected', sj);
                     }
                 })
-                .catch(function(err) { console.error('调价日历获取失败:', err); });
+                .catch(function(err) { console.error('调价日历获取失败:', err); })
+                .finally(function() { scheduleInflight.delete(targetYear); });
         }
 
         // 加载态由「今日油价」和「下轮预测」两条请求共同决定——CSS 的 shimmer
@@ -843,8 +854,12 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
             beginLoad();
             fetchJSON('https://v2.xxapi.cn/api/oilPrice')
                 .then(function(json) {
+                    // 回填后必须重算一次：用户可能先输了加油金额，那时油价还没到、
+                    // 仪表停在 '--'，不重算就会一直空着，直到再碰一次输入框。
+                    // （「当前油价」按钮走的 useNowPrice 一直有这一下，接口路径原先漏了。）
                     applyTodayPrice(json);
                     updateClearBtns();
+                    handleInput();
                 })
                 .catch(function(err) {
                     console.error('今日油价获取失败:', err);
@@ -1229,6 +1244,7 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
                 calMonth = getToday().getMonth();
                 adjustSchedule = new Set();
                 scheduleCacheByYear = new Map();   // 缓存是旧的，必须一并清掉
+                scheduleInflight = new Set();
                 latestForecast = null;
                 oilPriceTouched = false;
                 pendingLoads = 0;
