@@ -4,7 +4,7 @@
 
 用 [Hugo](https://gohugo.io/) + [Blowfish](https://github.com/nunocoracao/blowfish) 主题构建，托管在 GitHub Pages。
 
-线上地址：<https://fyw2421.github.io/WaiMinutes/>
+线上地址：<https://waiminutes.dpdns.org/>
 
 # 一、站点概览
 
@@ -117,8 +117,8 @@ themes/blowfish/    Blowfish 主题，已整目录提交进本仓库（不要修
 hugo server --bind 127.0.0.1 --port 1313
 ```
 
-然后打开 <http://localhost:1313/WaiMinutes/>——**必须带 `/WaiMinutes/` 这段路径**，
-因为 `baseURL` 含子路径，直接开 `localhost:1313` 会 404。
+然后打开 <http://localhost:1313/>——站点已在根域下，`baseURL` 不带子路径，
+直接开 `localhost:1313` 就是首页。
 
 > ⚠️ 本地同时开着 `hugo server` 时，另开一个终端跑构建会**卡在构建锁上**（一直等，不报错）。
 > 加 `--noBuildLock` 可以跳过：

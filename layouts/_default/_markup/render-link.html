@@ -12,7 +12,7 @@
        更关键的是 Content-Type 由托管方决定——Hugo 的 [mediaTypes] 只影响 hugo server，
        GitHub Pages 有自己的映射表，不读本站配置。download 属性对同源链接强制下载、
        与 Content-Type 无关，是两种环境下都成立的唯一解法。本站这些文件都是同源的
-       （经 resources.Get 解析成 /WaiMinutes/... 的绝对路径），所以适用。
+       （经 resources.Get 解析成 /tools/... 这类站点绝对路径），所以适用。
 
      判定依据取链接目标 $u.Path 的扩展名，而不是解析后的 $href：扩展名是作者写下的
      事实，不会因为资源解析失败而漏判（解析失败时 $href 会退化成原始字符串）。
@@ -66,7 +66,7 @@
            链接直接指到别处去，且没有任何报错。
          · 当成站内链接加 download。cdn 上的 .js/.zip/.h 都会中招，
            浏览器试着下载一个本不属于本站的文件。
-       不能用「以 / 开头」来判：站点自身的绝对路径链接（如 /WaiMinutes/static/x.zip）
+       不能用「以 / 开头」来判：站点自身的绝对路径链接（如 /tools/x.zip）
        同样不以 / 开头区分，HasPrefix $u.Path "/" 会把站内下载链接一并排除掉。
        判据只能是协议前缀本身。
      ⚠ 同样不能用 $u.Host 判：那会把 ftp://host/x.zip 也算进来，而原版对它的

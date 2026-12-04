@@ -5,10 +5,9 @@
 # 图标的尺寸由字号控制（主题 .icon svg { width:1em; height:1em }），
 # 改大小请调 CSS 里的 font-size，不要改 SVG 的宽高属性。
 #
-# ⚠ url 不要写前导斜杠。本站部署在 /WaiMinutes/ 子路径下，而 Hugo 的 relURL
-# 对以 "/" 开头的输入会把子路径丢掉——实测 `"/tools/x/" | relURL` 得到
-# "/tools/x/"（错，线上 404），而 `"tools/x/" | relURL` 得到
-# "/WaiMinutes/tools/x/"（对）。absURL 有同样的问题。
+# url 写相对路径（tools/<name>/）。站点已从 GitHub Pages 的 /WaiMinutes/ 子路径
+# 迁到根域 waiminutes.dpdns.org，原先"不能带前导斜杠"的限制随之消失：根域下
+# `"tools/x/" | relURL` 与 `"/tools/x/" | relURL` 都得到 "/tools/x/"。
 # 短代码里用 `{{ .url | relURL }}` 转换后是绝对路径，因此在任何页面调用都对。
 
 - name: 油价计算

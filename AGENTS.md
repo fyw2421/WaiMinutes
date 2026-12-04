@@ -232,7 +232,8 @@ frontmatter 之后空一行再写正文；正文从章节标题起（见「Markd
 - 工具本体放 `static/tools/<name>/`。**`static/` 下所有文件都会原样发布**，
   所以只放 `index.html` 与它的 `VERSION`，不要放 README、`.bat`、`.gitignore`。
 - 加新工具：放文件 → 放图标到 `assets/icons/` → 在 `data/tools.yaml` 追加一条。
-  **`url` 不要写前导斜杠**（Hugo 的 `relURL` 对以 `/` 开头的输入会丢掉 `/WaiMinutes` 子路径，线上 404）。
+  清单里统一写相对路径（`tools/<name>/`）；带不带前导斜杠在根域下结果相同，
+  不必再为子路径绕。
 
 ## 脚本
 

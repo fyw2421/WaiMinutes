@@ -1,4 +1,4 @@
-baseURL = 'https://fyw2421.github.io/WaiMinutes/'
+baseURL = 'https://waiminutes.dpdns.org/'
 
 # ⚠ 别把它当死键删掉。审查时曾因"模板里没直接读到 locale"判定它无消费方——错。
 # 它填的是 .Site.Language.Locale，主题有两处真正在用：
@@ -163,9 +163,10 @@ summaryLength = 30
   # 卡片网格桌面端是 3 列，取 3 才正好占一行
   showRecentItems = 3
   showMoreLink = true
-  # 不要写前导斜杠：主题用 `| relLangURL` 渲染这个值（recent-articles/main.html:22），
-  # 以 / 开头会丢掉 /WaiMinutes 子路径，线上变 404 —— 与 data/tools.yaml 里
-  # "url 不能带前导斜杠"是同一条规则，只是这里没人踩过，因为 showRecent=false。
+  # 不要写前导斜杠：主题用 `| relLangURL` 渲染这个值（recent-articles/main.html:22）。
+  # 站点在根域下（waiminutes.dpdns.org），带不带前导斜杠结果相同；保持相对形式
+  # 是为了与 data/tools.yaml 的写法一致，且日后若再迁到带子路径的环境不会翻车。
+  # 注意 showRecent=false，所以这行目前不渲染，别当死键删掉。
   showMoreLinkDest = 'articles/'
   cardView = true
   cardViewScreenWidth = false
