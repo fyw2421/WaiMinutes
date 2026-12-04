@@ -265,6 +265,7 @@ curl.exe -sS -o NUL -w "%{http_code} %{redirect_url}`n" http://waiminutes.dpdns.
 | 症状 | 最可能原因 | 处理 |
 | --- | --- | --- |
 | `https://<新域>/` 404，`Server: GitHub.com`，长度约 9115 | 域名保存**之后**没再部署过 | 手动 Run workflow（第六节） |
+| 旧地址 `<用户名>.github.io/<仓库>/…` 返回 200，内容是**新域名那一版**但**没有跳转** | 自定义域还没完全生效（DNS/证书/部署三件未齐） | 按第六节手动跑一次部署；生效后旧地址会自动 301 到新域、路径保留 |
 | 「Your site is live at ...」但页面 404 | 同上 | 同上 |
 | 首页 200，图片/样式全丢 | `baseURL` 仍带子路径，或站内链接硬编码了 `/仓库名/` | 第三节 (一) |
 | 域名过一两天自己没了 | 构建产物里没有 `CNAME` | 第三节 (二) |
@@ -297,9 +298,14 @@ curl.exe -sS -o NUL -w "%{http_code} %{redirect_url}`n" http://waiminutes.dpdns.
 
 ## 十一、已知边界与风险
 
-- **旧地址不会被自动 301。** 迁移后 `https://<用户名>.github.io/<仓库>/` 仍然 200（同一次部署的产物），
-  GitHub Pages 不提供「旧路径跳新域」的能力。搜索引擎靠 `canonical` + `sitemap` 收敛；
-  要真跳转只能在旧站放一个 HTML 重定向页，或干脆取消旧站的 Pages。
+- **旧地址会自动 301 到新域，但只在「完全生效」之后。** 自定义域跑通（DNS 校验通过 +
+  证书激活 + 那次手动重跑完成）之后，`https://<用户名>.github.io/<仓库>/<路径>` 会 301 到
+  `https://<新域>/<路径>`，**路径原样保留**——实测首页、文章页、工具页、`sitemap.xml`、
+  `index.xml` 和 CSS 六条，`http` 与 `https` 两种入口都跳。
+  注意时间差：**生效之前它返回 200**（内容已经是新域名那一版），所以「旧地址还 200」
+  不等于迁移失败，只说明还没走完第六节。
+- **那个 301 是 GitHub 代劳的，不是你能配的。** 一旦撤掉自定义域（或 Unpublish 旧站），
+  它会自动消失、旧地址回到 200。想彻底只留一个入口，只能 Unpublish 站点或删仓库。
 - **免费域要手动续期。** `dpdns.org` 这类免费子域通常按年续（到期前会发邮件），
   过期后域名会被回收、记录和证书一起失效。建议在日历里挂一条提前一个月的提醒。
 - **命名空间可能整体迁移。** 免费域后缀（如 `dpdns.org`）历史上换过提供方，
@@ -320,3 +326,4 @@ curl.exe -sS -o NUL -w "%{http_code} %{redirect_url}`n" http://waiminutes.dpdns.
 | 09:2x | Pages 填域名、DNS 绿、证书可用 | `https://<新域>/` **仍 404** |
 | 09:30 | Actions 手动 Run workflow（`main`） | 数分钟后 **200**，站点上线 |
 | 09:4x | 证书重签完成后勾 Enforce HTTPS | `http://` 转 301 |
+| 09:5x | 自定义域完全生效 | 旧项目站地址开始 301 到新域（`…/WaiMinutes/android/android-notes/` → `…/android/android-notes/`，路径保留） |
