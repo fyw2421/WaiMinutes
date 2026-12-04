@@ -1,6 +1,12 @@
 //============================
 //SingleLinkedListTest.cpp
 //============================
+/**
+ * @file   SingleLinkedListTest.cpp
+ * @brief  SingleLinkedListTest.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #include "SingleLinkedList.h"
 
 int main(){

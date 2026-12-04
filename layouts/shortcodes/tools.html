@@ -42,10 +42,9 @@
     {{ if $tools }}
       <div class="tools-grid">
         {{ range $tools }}
-          {{/* relURL 是必需的：它把清单里的相对路径（tools/fuel-calculator/）
-               转成带子路径的绝对路径（/WaiMinutes/tools/fuel-calculator/）。
-               清单里的 url 不能带前导斜杠，否则 relURL 会丢掉子路径——详见
-               data/tools.yaml 的注释。 */}}
+          {{/* relURL 把清单里的相对路径（tools/fuel-calculator/）转成绝对路径
+               （/tools/fuel-calculator/）。站点已迁到根域（waiminutes.dpdns.org），
+               带不带前导斜杠结果相同——详见 data/tools.yaml 的注释。 */}}
           {{/* 不加 aria-label：可见文字（.name，如「油价计算」）本身就是正确的链接名。
                若设一个不包含可见文字的 aria-label（如清单里的 .label「打开汽油百分比
                计算器」），语音控制用户按可见文字就无法激活该链接，违反 WCAG 2.5.3

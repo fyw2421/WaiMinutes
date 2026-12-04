@@ -1,6 +1,12 @@
 //============================
 //Simple Factory Pattern Client
 //============================
+/**
+ * @file   SimpleFactoryPatternClient.cpp
+ * @brief  Simple Factory Pattern Client
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #include "SimpleFactoryPattern.h"
 #include <iostream>
 using namespace std;

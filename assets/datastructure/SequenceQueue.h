@@ -1,5 +1,11 @@
+/**
+ * @file   SequenceQueue.h
+ * @brief  顺序队列
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 //============================
-//SequenceStack.h
+//SequenceQueue.h
 //顺序队列
 //============================
 #ifndef SEQUENCEQUEUE_H
@@ -11,13 +17,41 @@ using namespace std;
 template <typename T>
 class SequenceQueue{
 public:
+    /**
+     * @brief 构造循环顺序队列并分配定长数组
+     * @param nMaxSize 最大容量（实际可存 nMaxSize-1 个，留一空位判满），默认 10
+     */
     SequenceQueue(int nMaxSize = 10);
+    /**
+     * @brief 析构，释放数据数组
+     */
     ~SequenceQueue();
+    /**
+     * @brief 入队
+     * @param data 入队数据
+     * @return 队列未满并入队成功返回 true
+     */
     bool enter(T data);
+    /**
+     * @brief 出队
+     * @return 队头数据；空队列时打印提示并返回 T()
+     */
     T leave();
+    /**
+     * @return 队头等于队尾下一位置时返回 true（留一空位口径）
+     */
     bool isFull();
+    /**
+     * @return 队头等于队尾时返回 true
+     */
     bool isEmpty();
+    /**
+     * @brief 将队头队尾归位，逻辑清空（不擦除底层数据）
+     */
     void clear();
+    /**
+     * @brief 从队头到队尾输出全部数据（每行最多 5 个）
+     */
     void print();
 private:
     T *mData;

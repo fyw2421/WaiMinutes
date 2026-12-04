@@ -1,6 +1,12 @@
 //============================
 //FacadePattern.h
 //============================
+/**
+ * @file   FacadePattern.h
+ * @brief  FacadePattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef FACADEPATTERN_H
 #define FACADEPATTERN_H
 

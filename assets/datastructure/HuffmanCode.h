@@ -1,6 +1,12 @@
 //============================
 //HuffmanCode.h
 //============================
+/**
+ * @file   HuffmanCode.h
+ * @brief  HuffmanCode.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef HUFFMANCODE_H
 #define HUFFMANCODE_H
 
@@ -16,12 +22,34 @@ class HuffmanCode{
 public:
     HuffmanCode():mpHuffmanTree(nullptr){}
     ~HuffmanCode(){
-        if( mpHuffmanTree )
+        if( mpHuffmanTree ){
             delete[] mpHuffmanTree;
             mpHuffmanTree = nullptr;
+        }
     }
+    // 本类持有一块裸数组的所有权：默认拷贝只复制指针，两个对象析构时会对同一块
+    // 内存 delete[] 两次（double free）。这里显式禁用，需要拷贝时再自己实现深拷贝。
+    /**
+     * @brief 禁止拷贝：内部持有裸树指针，默认拷贝会导致重复释放
+     */
+    HuffmanCode(const HuffmanCode &) = delete;
+    HuffmanCode &operator=(const HuffmanCode &) = delete;
+    /**
+     * @brief 统计输入串中各字符频次并构造哈夫曼树，生成编码表
+     * @param codedStr 待编码的原始字符串
+     */
     void code(string codedStr);
+    /**
+     * @brief 按给定字符与权值直接构造哈夫曼树并生成编码表
+     * @param weightArr 各字符权值数组
+     * @param strCode 与权值一一对应的字符数组
+     * @param nStrCodeCount 字符个数
+     */
     void code(int weightArr[],string strCode,int nStrCodeCount);
+    /**
+     * @brief 将 0/1 串按已生成的哈夫曼编码表还原为原文
+     * @param encodeStr 待解码的 0/1 串
+     */
     void decode(string encodeStr);
 private:
     struct Node{
@@ -119,7 +147,7 @@ void HuffmanCode::__count(int *&weightArr,string &strCode,int &nStrCodeCount,str
     }
 
     nStrCodeCount = weightCodeMap.size();
-    if( weightArr ) { delete weightArr; }
+    if( weightArr ) { delete[] weightArr; }   // 与下面的 new int[] 配对，不能用标量 delete
     weightArr = new int[ nStrCodeCount ];
     int *p = weightArr;
     for( auto it = weightCodeMap.begin() ; it != weightCodeMap.end() ; it++){

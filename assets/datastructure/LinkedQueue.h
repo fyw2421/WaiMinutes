@@ -1,3 +1,9 @@
+/**
+ * @file   LinkedQueue.h
+ * @brief  链队列
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 //============================
 //LinkedQueue.h
 //链队列
@@ -11,12 +17,35 @@ using namespace std;
 template <typename T>
 class LinkedQueue{
 public:
+    /**
+     * @brief 构造空链队列，首尾指针均为 nullptr
+     */
     LinkedQueue();
+    /**
+     * @brief 析构，先 clear 再释放剩余节点
+     */
     ~LinkedQueue();
+    /**
+     * @brief 入队（尾插）
+     * @param data 入队数据
+     */
     void enter(T data);
+    /**
+     * @brief 出队（头删）
+     * @return 队头数据；空队列时打印提示并返回 T()
+     */
     T leave();
+    /**
+     * @return 队列为空返回 true
+     */
     bool isEmpty();
+    /**
+     * @brief 删除全部节点，首尾指针置空
+     */
     void clear();
+    /**
+     * @brief 从队头到队尾输出全部数据
+     */
     void print();
 private:
     struct Node{
@@ -58,6 +87,9 @@ T LinkedQueue<T>::leave(){
     T tmpData = mpFront->data;
     Node *pDelNode = mpFront;
     mpFront = mpFront->next;
+    // 弹出最后一个节点后 mpRear 会悬空，下次 enter() 会写已释放内存
+    if( mpFront == nullptr )
+        mpRear = nullptr;
     delete pDelNode;
     return tmpData;
 }

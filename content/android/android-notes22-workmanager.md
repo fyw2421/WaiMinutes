@@ -698,6 +698,7 @@ fun `unique work policy prevents duplication`() {
 ## (二) 常见问题及解决方案
 
 ### 1. 问题：工作永远不执行
+
 **原因**：约束条件永不满足或初始化错误  
 **解决方案**：
 - 验证约束条件是否真的能被满容（如网络类型设置错误）
@@ -707,6 +708,7 @@ fun `unique work policy prevents duplication`() {
 - 确保应用没有被系统严格限制后台执行（省电模式等）
 
 ### 2. 问题：工作立即失败但不重试
+
 **原因**：返回 `Result.failure()` 而非 `Result.retry()` 或退避策略配置错误  
 **解决方案**：
 - 检查 `doWork()` 中的异常处理逻辑
@@ -715,6 +717,7 @@ fun `unique work policy prevents duplication`() {
 - 查看 WorkManager 日志了解重试决策
 
 ### 3. 问题：输入输出数据丢失
+
 **原因**：数据大小超过限制（WorkManager 有 10KB 限制）或序列化错误  
 **解决方案**：
 - 检查输入数据大小：`workData.size()` 应小于 10,000 字节
@@ -723,6 +726,7 @@ fun `unique work policy prevents duplication`() {
 - 使用 `setProgressAsync()` 传递进度更新而非大数据块
 
 ### 4. 问题：周期性工作执行间隔不准确
+
 **原因**：系统优化、省电策略或 WorkManager 的执行窗口机制  
 **解决方案**：
 - 理解 WorkManager 不是实时调度器，而是保证在约束满足时最终执行
@@ -732,6 +736,7 @@ fun `unique work policy prevents duplication`() {
 - 考虑使用高优先级的 Firebase Cloud Message 触发工作（需后台服务合作）
 
 ### 5. 问题：唯一工作名称冲突导致预期行为不符
+
 **原因**：不同模块使用了相同的唯一工作名称  
 **解决方案**：
 - 建立全局唯一工作名称命名规范（如使用反域名表示法）

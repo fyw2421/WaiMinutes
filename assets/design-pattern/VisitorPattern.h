@@ -1,6 +1,12 @@
 //============================
 //VisitorPattern.h
 //============================
+/**
+ * @file   VisitorPattern.h
+ * @brief  VisitorPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef VISITORPATTERN_H
 #define VISITORPATTERN_H
 

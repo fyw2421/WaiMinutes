@@ -1,6 +1,12 @@
 //============================
 //IteratorPattern.h
 //============================
+/**
+ * @file   IteratorPattern.h
+ * @brief  IteratorPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef ITERATORPATTERN_H_INCLUDED
 #define ITERATORPATTERN_H_INCLUDED
 

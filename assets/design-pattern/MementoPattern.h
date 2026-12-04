@@ -1,6 +1,12 @@
 //============================
 //MementoPattern.h
 //============================
+/**
+ * @file   MementoPattern.h
+ * @brief  MementoPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef MEMENTOPATTERN_H
 #define MEMENTOPATTERN_H
 

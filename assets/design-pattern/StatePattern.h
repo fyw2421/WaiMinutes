@@ -1,6 +1,12 @@
 //============================
 //StatePattern.h
 //============================
+/**
+ * @file   StatePattern.h
+ * @brief  StatePattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef STATEPATTERN_H
 #define STATEPATTERN_H
 

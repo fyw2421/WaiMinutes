@@ -60,6 +60,10 @@
     {{ $bandPages := .RegularPages }}
     {{ if not $bandPages }}{{ $bandPages = .RegularPagesRecursive }}{{ end }}
     {{ $bandCount = len $bandPages }}
+    {{/* 递归之后仍可能为空（专题存在但一篇都没有）：必须先判空再取首篇，
+         否则 `index $bandPages 0` 会因 index out of range 让整个构建失败，
+         而不是像其它缺数据的情况那样安静退回主题原版卡片。 */}}
+    {{ if $bandPages }}
     {{ with (index $bandPages 0).Params.featureimage }}
       {{ with resources.Get . }}
         {{ $stops := findRESubmatch `stop-color="(#[0-9a-fA-F]{6})"` .Content }}
@@ -72,6 +76,7 @@
         {{ end }}
       {{ end }}
     {{ end }}
+    {{ end }}{{/* if $bandPages */}}
   {{ end }}
 {{ end }}
 

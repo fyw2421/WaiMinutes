@@ -1,6 +1,12 @@
 //============================
 //MediatorPattern.h
 //============================
+/**
+ * @file   MediatorPattern.h
+ * @brief  MediatorPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef MEDIATORPATTERN_H
 #define MEDIATORPATTERN_H
 

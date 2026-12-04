@@ -1,6 +1,12 @@
 //============================
 //AdapterPatternClient.cpp
 //============================
+/**
+ * @file   AdapterPatternClient.cpp
+ * @brief  AdapterPatternClient.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 
 #include "AdapterPattern.h"
 

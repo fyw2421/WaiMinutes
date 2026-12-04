@@ -1,6 +1,12 @@
 //============================
 //Simple Factory Pattern
 //============================
+/**
+ * @file   SimpleFactoryPattern.h
+ * @brief  Simple Factory Pattern
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef SIMPLEFACTORYPATTERN_H
 #define SIMPLEFACTORYPATTERN_H
 

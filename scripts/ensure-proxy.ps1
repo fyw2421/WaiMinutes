@@ -111,8 +111,16 @@ function Test-ProxyRequest([int]$Port, [string]$Url, [int]$TimeoutSec = 12) {
       Write-Verbose "端到端探测失败（连接类）：$msg"
       return $false
     }
-    Write-Verbose "端到端探测收到非连接类响应（视为链路通）：$msg"
-    return $true
+    # 只有明确携带 HTTP 状态码的错误才算「链路已通」——拿到过状态码说明请求确实
+    # 到了对端，剩下的只是对端怎么回（GitHub 对 HEAD 常回 405/403）。
+    # 原先是无条件 $true：任何没被上面几条正则命中的异常都会被判成代理可用，
+    # 包括尚未出现过的错误文案，那是最典型的假阳性（报「可用」但 push 照样失败）。
+    if ($msg -match '(?i)status code|\(\d{3}\)|HTTP \d{3}') {
+      Write-Verbose "端到端探测收到带状态码的响应（视为链路通）：$msg"
+      return $true
+    }
+    Write-Verbose "端到端探测失败（错误文案未识别，按不可用处理）：$msg"
+    return $false
   }
 }
 

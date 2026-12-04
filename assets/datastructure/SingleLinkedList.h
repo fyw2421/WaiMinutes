@@ -1,3 +1,9 @@
+/**
+ * @file   SingleLinkedList.h
+ * @brief  单链表
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 //============================
 //SingleLinkedList.h
 //单链表
@@ -12,12 +18,40 @@ using namespace std;
 template<typename T>
 class SingleLinkedList{
 public:
+    /**
+     * @brief 构造带头结点的空单链表
+     */
     SingleLinkedList();
+    /**
+     * @brief 析构，释放全部数据节点与头结点
+     */
     ~SingleLinkedList();
+    /**
+     * @return 链表中数据节点个数（不含头结点）
+     */
     int length();
+    /**
+     * @brief 在指定下标前插入节点
+     * @param data 待插入数据
+     * @param nIndex 插入位置，范围 [0, length())
+     * @return 位置合法并插入成功返回 true
+     */
     bool insert(T data,int nIndex); // nIndex : [0,mLength)
+    /**
+     * @brief 删除指定下标的节点
+     * @param nIndex 待删除位置，范围 [0, length())
+     * @return 被删节点的数据；越界时打印错误并返回 T()
+     */
     T remove(int nIndex);
+    /**
+     * @brief 按值查找
+     * @param data 待查找数据
+     * @return 首次匹配的下标，未找到返回 -1
+     */
     int find(T data);
+    /**
+     * @brief 从头结点后第一个节点起输出全部数据（每行最多 5 个）
+     */
     void print();
 private:
     struct Node{

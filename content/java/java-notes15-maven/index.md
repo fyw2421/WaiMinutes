@@ -143,7 +143,7 @@ mvn dependency:analyze     # 分析「声明未使用」与「使用未声明」
 
 两条规则冲突时第一条胜出。例如本项目声明 `guava:33.0`，A 依赖 `guava:31.0`，B 依赖 `guava:32.0`，最终用 **33.0**。
 
-### dependencyManagement
+### 1. dependencyManagement
 
 **只声明版本，不引入依赖**——用于统一管理版本：
 

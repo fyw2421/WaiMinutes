@@ -547,6 +547,7 @@ class ArticleDaoInstrumentedTest {
 ## (二) 常见问题及解决方案
 
 ### 1. 问题：主线程异常
+
 **原因**：在主线程执行数据库操作  
 **解决方案**：
 - 使用协程的 `suspend` 函数
@@ -555,6 +556,7 @@ class ArticleDaoInstrumentedTest {
 - 生产代码中绝不要在主线程执行耗时操作
 
 ### 2. 问题：无法找到实体类
+
 **原因**：实体类未被正确注册或编译器未生成元数据  
 **解决方案**：
 - 确保实体类有 `@Entity` 注解
@@ -563,6 +565,7 @@ class ArticleDaoInstrumentedTest {
 - 检查 `build.gradle.kts` 中的注解处理器配置
 
 ### 3. 问题：迁移失败
+
 **原因**：迁移 SQL 语句错误或未处理所有 schema 变更  
 **解决方案**：
 - 在测试中验证迁移：使用 `MigrationTestHelper`
@@ -571,6 +574,7 @@ class ArticleDaoInstrumentedTest {
 - 编写增量迁移而尝试一次性完成所有变更
 
 ### 4. 问题：关系查询返回空
+
 **原因**：关系定义错误或外键约束未满足  
 **解决方案**：
 - 检查 `@Relation` 中的 `parentColumn`、`entityColumn` 和 `associateBy` 

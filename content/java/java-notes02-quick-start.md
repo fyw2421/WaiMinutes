@@ -39,7 +39,7 @@ javac -version    # 编译器
 
 如果 `java` 正常但 `javac` 报"不是内部或外部命令"，说明 PATH 里少了 JDK 的 `bin` 目录——几乎所有"能运行不能编译"的怪问题都出在这里。
 
-### 环境变量
+### 1. 环境变量
 
 | 变量 | 作用 |
 | --- | --- |
@@ -55,7 +55,7 @@ brew install --cask temurin@21        # macOS
 sudo apt install openjdk-21-jdk       # Debian / Ubuntu
 ```
 
-### 装了多个 JDK 时
+### 2. 装了多个 JDK 时
 
 `java -version` 显示的未必是你以为的那一个——它只按 PATH 的**先后顺序**取第一个。终端里临时切版本可以直接写完整路径：
 
@@ -65,7 +65,7 @@ sudo apt install openjdk-21-jdk       # Debian / Ubuntu
 
 想长期管理多版本，用 [SDKMAN!](https://sdkman.io/)（macOS / Linux）或同类的版本管理器切换，避免反复改系统环境变量。
 
-### 选一个 IDE
+### 3. 选一个 IDE
 
 命令行适合"改一行、跑一下"的小程序，但代码超过几百行、开始有多个文件时，没有 IDE 会很痛苦：**没有补全、没有跳转、找不到引用、改错名字只能靠编译报错告诉你**。
 
@@ -79,14 +79,14 @@ sudo apt install openjdk-21-jdk       # Debian / Ubuntu
 
 无论用哪个，**IDE 只是编辑器**——它背后调用的还是你装的那个 JDK 的 `javac`。IDE 能编译成功但命令行 `javac` 失败，通常说明**两者用的不是同一个 JDK**（IDE 自带或另配了一个）。这是新手最常见的"代码没错却跑不起来"，排查时先看 IDE 设置里的 JDK 路径。
 
-### VS Code 快速上手
+### 4. VS Code 快速上手
 
 1. 安装 [Extension Pack for Java](https://code.visualstudio.com/docs/languages/java)（VS Code 文档里的 Java 一节，装齐了调试与格式化插件）
 2. **指定 JDK**：按 `Ctrl+Shift+P` → 输入 `Java: Configure Java Runtime` → 选自己装的那个，**不要选 IDE 内置的**
 3. 用 **File → Open Folder** 打开**项目根目录**（不是单个 `.java` 文件），否则包结构和依赖都识别不了
 4. `Main.java` 上点 `Run` 旁的三角，或按 `F5` 调试
 
-### IDEA 快速上手
+### 5. IDEA 快速上手
 
 1. 首次启动选 **New Project → JDK**（选自己装的那个，不是 "Download JDK"）
 2. 项目结构默认就是 Maven/Gradle 标准布局：源码放 `src/main/java`，测试放 `src/test/java`——**不要自创目录**，否则后续 Maven 一节会接不上
@@ -296,7 +296,7 @@ s = s + "def";                 // 生成新对象，s 指向新引用
 s = s.replace("b", "B");       // 同样生成新对象
 ```
 
-### 循环拼接的陷阱
+### 1. 循环拼接的陷阱
 
 编译器只对**单个表达式**内的 `+` 做优化，把 `s1 + s2 + s3` 编译成一次 `StringBuilder` 拼接。但循环里的累积属于多条语句，**不会**被优化：
 
@@ -315,7 +315,7 @@ for (int i = 0; i < 10000; i++) {
 String fast = sb.toString();
 ```
 
-### StringBuilder 与 StringJoiner
+### 2. StringBuilder 与 StringJoiner
 
 ```java
 StringBuilder sb = new StringBuilder(16);   // 预估容量，减少扩容
@@ -328,7 +328,7 @@ String s = sj.toString();                    // [a, b]
 String.join(",", "a", "b", "c");             // a,b,c
 ```
 
-### 常用方法
+### 3. 常用方法
 
 ```java
 s.length();          s.isEmpty();        s.isBlank();      // Java 11+

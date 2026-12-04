@@ -50,12 +50,14 @@ Android 性能优化需要从多个维度进行考虑和测量。
 ## (二) 性能测量工具
 
 ### 1. Android Studio Profiler
+
 - CPU Profiler：监控方法执行时间和频率
 - Memory Profiler：追踪内存分配和泄漏
 - Energy Profiler：估算电池消耗
 - Network Profiler：监控网络请求
 
 ### 2. 命令行工具
+
 ```bash
 # 启动时间测量
 adb shell am start -S -W com.waiminutes.app/.MainActivity
@@ -71,6 +73,7 @@ adb shell dumpsys batterystats --charged com.waiminutes.app
 ```
 
 ### 3. 第三方库
+
 - **LeakCanary**：内存泄漏检测
 - **BlockCanary**：UI 线程卡顿检测
 - **MethodTrace**：方法执行时间追踪
@@ -89,6 +92,7 @@ adb shell dumpsys batterystats --charged com.waiminutes.app
 ## (二) 常见优化策略
 
 ### 1. 延迟初始化
+
 ```kotlin
 // 不好的做法：在 Application.onCreate() 中做重耗时操作
 class MyApplication : Application() {
@@ -121,6 +125,7 @@ class MyApplication : Application() {
 ```
 
 ### 2. 使用 ContentProvider 进行静态初始化
+
 ```kotlin
 // 初始化提供器，在 Application 之前运行
 class InitProvider : ContentProvider() {
@@ -150,6 +155,7 @@ class InitProvider : ContentProvider() {
 ```
 
 ### 3. 优化依赖注入初始化
+
 ```kotlin
 // 使用 Hilt 时，考虑哪些组件真的需要立即初始化
 @Module
@@ -165,6 +171,7 @@ object AppModule {
 ```
 
 ### 4. 使用延迟加载的界面
+
 ```kotlin
 @Composable
 fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
@@ -430,6 +437,7 @@ fun SensorObserver(onChanged: () -> Unit) {
 **判断标准**：如果你需要 `WeakReference` 才能让对象回收，那说明**有人本来就该释放它而没释放**。找出那个地方。
 
 ### 2. 正确注销资源
+
 ```kotlin
 class MyActivity : AppCompatActivity() {
     
@@ -459,6 +467,7 @@ class MyActivity : AppCompatActivity() {
 ```
 
 ### 3. 使用静态内部类或匿名对象
+
 ```kotlin
 // 改进：使用静态内部类
 class MyActivity : Activity() {
@@ -479,6 +488,7 @@ class MyActivity : Activity() {
 ```
 
 ### 4. 优化 Bitmap 使用
+
 ```kotlin
 // 采样大图片以减少内存使用
 fun decodeSampledBitmapFromResource(
@@ -525,6 +535,7 @@ imageView.setImageBitmap(bitmap)
 ```
 
 ### 5. 使用 LruCache 缓存位图
+
 ```kotlin
 class BitmapCache(
     private val maxSize: Int = 10 * 1024 * 1024  // 10MB
@@ -584,6 +595,7 @@ class BitmapCache(
 ## (二) 优化策略
 
 ### 1. 正确使用唤醒锁
+
 ```kotlin
 // 好的做法：只在必要时获取，并且尽快释放
 class MyService : Service() {
@@ -613,6 +625,7 @@ class MyService : Service() {
 ```
 
 ### 2. 优化后台执行
+
 ```kotlin
 // 使用 WorkManager 处理后台任务
 class MyWorker(
@@ -646,6 +659,7 @@ WorkManager.getInstance(context).enqueue(workRequest)
 ```
 
 ### 3. 优化定位使用
+
 ```kotlin
 // 使用合适的定位精度
 val locationRequest = LocationRequest.create().apply {
@@ -676,6 +690,7 @@ fun stopLocationUpdates() {
 ```
 
 ### 4. 批量网络操作
+
 ```kotlin
 // 好的做法：批量请求而非频繁小请求
 class ApiRepository {
@@ -1044,6 +1059,7 @@ class ItemRepository {
 ## (二) 常见问题及解决方案
 
 ### 1. 问题：优化后没有明显改善
+
 **原因**：优化了非瓶颈位置或测量方法不当  
 **解决方案**：
 - 使用性能分析工具确认真正的瓶颈在哪里
@@ -1052,6 +1068,7 @@ class ItemRepository {
 - 检查是否存在平台限制或硬件瓶颈
 
 ### 2. 问题：内存优化导致崩溃
+
 **原因**：过度释放资源或错误的生命周期管理  
 **解决方案**：
 - 使用 LeakCanary 检测是否真的解决了泄漏
@@ -1060,6 +1077,7 @@ class ItemRepository {
 - 考虑使用弱引用而非强制置空
 
 ### 3. 问题：启动时间优化复杂化了代码
+
 **原因**：过度使用延迟初始化导致代码难以理解  
 **解决方案**：
 - 只对真正影响启动时间的代码进行优化
@@ -1068,6 +1086,7 @@ class ItemRepository {
 - 添加清晰的注释解释为什么需要这样做
 
 ### 4. 问题：过度优化导致可维护性下降
+
 **原因**：为微小的性能提升牺牲了代码清晰度  
 **解决方案**：
 - 遵守90/10法则：90%的时间花在10%的代码上

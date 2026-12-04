@@ -1,6 +1,12 @@
 //============================
 //Abstract Factory Pattern-client
 //============================
+/**
+ * @file   AbstractFactoryPatternClient.cpp
+ * @brief  Abstract Factory Pattern-client
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #include "AbstractFactoryPattern.h"
 
 int main(){
