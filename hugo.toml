@@ -22,6 +22,14 @@ hasCJKLanguage = true
 enableEmoji = true
 summaryLength = 30
 
+# 生成 /robots.txt。主题的 layouts/robots.txt 模板内容已经是标准的那一套：
+# 生产构建输出 `Allow: /`，末尾一行 `Sitemap: {{ "sitemap.xml" | absURL }}`
+# ——absURL 跟随 baseURL，所以换域名后不用再改 robots.txt 本身。
+# 但 Hugo 只在 enableRobotsTXT = true 时才真的输出这个文件：
+# 少了它，线上 /robots.txt 一直 404（换自定义域后实测发现），
+# 爬虫因此拿不到 sitemap 入口。别当无用键删掉。
+enableRobotsTXT = true
+
 # 搜索索引。主题的 layouts/_default/index.json 只有在首页启用了 JSON 输出格式时
 # 才会生成；主题配置里本来有这一条，但本站用的是根目录单文件 hugo.toml，
 # 没有走 config/_default/ 目录，也就没被合进来。

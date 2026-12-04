@@ -63,6 +63,52 @@ git push origin develop
 
 **tag 格式**：`vX.Y.Z`，附注 tag。首个是 `v1.0.0`。
 
+### 改自定义域名后「必须」手动重跑一次部署
+
+`baseURL`、`static/CNAME`、Pages 的自定义域字段全部对上了，站点却仍返回 GitHub 的
+404（响应头 `Server: GitHub.com`、正文是一张 404 图），**不是 DNS、也不是证书的问题**：
+GitHub 只在自定义域**保存之后**跑的那次部署里，才会把构建产物挂到新的 Host 上。
+已实测复现——域名保存前跑的部署虽然 `completed successfully`，`https://<新域>/` 依旧 404；
+在工作流页手动重跑一次，几十秒后即 200。
+
+顺带：那次重跑还会让 GitHub 重新签发一次证书（页面上会显示
+`Certificate Requested: Detected a change to DNS settings`），期间旧证书仍在服务，
+所以 HTTPS 不会中断。
+
+完整顺序：
+
+1. **仓库侧** —— `hugo.toml` 的 `baseURL` 换成新域（从项目站迁出时要**去掉 `/WaiMinutes/`
+   子路径**，否则全站链接仍带前缀）；`static/CNAME` 写新域名一行；按上面的发布流程发一次。
+2. **DNS 侧** —— 主域 4 条 A 记录指向 GitHub Pages 的 IP
+   （`185.199.108.153`／`.109.153`／`.110.153`／`.111.153`）；`www` 用 CNAME 指向
+   `<用户名>.github.io.`。三个坑：根域**不能**填 CNAME（面板直接报
+   "CNAME cannot be used at the domain root"）；CNAME 的值**必须带尾点**，否则面板当成
+   相对名、拼成 `<用户名>.github.io.<zone>.`；一条记录里多行填多个值会报
+   "Record values cannot contain control characters"——一条记录一个值。
+3. **GitHub Pages 设置** —— Custom domain 填新域并 Save，等 `DNS check successful`、
+   证书 3/3 激活（改 DNS 会触发重签，几分钟到十几分钟）。
+4. **★ 手动重跑部署** —— Actions → `Deploy to GitHub Pages` → Run workflow → 分支选 `main`。
+   跳过这一步，第 3 步做到「域名已绑定、证书可用」也照样 404。
+5. **Enforce HTTPS** —— 证书签发前那个勾选框是灰的、点不动；签发后回来勾上，
+   1～2 分钟后 `http://` 才会 301 到 `https://`。
+
+自查：
+
+```bash
+# 新域是否真的在供页（绕开本机 DNS 缓存与代理）
+curl.exe -sS -o NUL -w "%{http_code}\n" "https://<新域>/?cb=$RANDOM"
+# DNS 现状（本机可能有负缓存，直接问公共 DNS）
+Resolve-DnsName -Name www.<新域> -Type CNAME -Server 8.8.8.8
+Resolve-DnsName -Name <新域> -Type A -Server 1.1.1.1
+```
+
+（`www` 在本机「不知道这样的主机」多半只是负缓存没到期，GitHub 侧早已正常返回 301。）
+
+面板按钮级步骤（DigitalPlat 委派模式三选、4 条 A 怎么加、www CNAME 的尾点）、
+报错原文、完整验收清单与症状对照表见
+[`docs/ops/github-pages-custom-domain.md`](docs/ops/github-pages-custom-domain.md)——**改域名时先读它**，
+本节只保留必须记住的那条铁律和五步顺序。
+
 ## 新文章入库清单（把 md 复制进 `content/` 之后）
 
 用户丢进来一个 `.md`（往往连 frontmatter 都没有）时，**按此顺序做完再构建**：
