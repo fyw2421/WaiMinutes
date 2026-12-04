@@ -78,7 +78,7 @@ catch (Exception e) {
 
 需要区分「哪一类失败」时，才值得自定义异常——比如让调用方一眼看出是**业务失败**（下单失败、余额不足）还是**系统故障**（数据库连不上）。
 
-### 继承哪个父类
+### 1. 继承哪个父类
 
 ```java
 // 业务异常：调用方无法通过重试解决 → 继承 RuntimeException（非受检）
@@ -107,7 +107,7 @@ public BizException(String msg, Throwable cause) { super(msg, cause); }
 throw new BizException("查询失败", e);        // getCause() 能一路挖到底
 ```
 
-### 命名与职责
+### 2. 命名与职责
 
 | 做法 | 说明 |
 | --- | --- |

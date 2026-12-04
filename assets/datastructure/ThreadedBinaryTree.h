@@ -1,3 +1,9 @@
+/**
+ * @file   ThreadedBinaryTree.h
+ * @brief  线索化二叉树
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 //============================
 //ThreadedBinaryTree.h
 //线索化二叉树
@@ -22,19 +28,49 @@ enum class BinaryTreeThreadType{
 template<typename T>
 class ThreadedBinaryTree{
 public:
+    /**
+     * @brief 构造空线索树
+     * @param threadType 线索化方式，默认中序线索
+     */
     ThreadedBinaryTree(BinaryTreeThreadType threadType = BinaryTreeThreadType::IN_THREAD);
+    /**
+     * @brief 析构，释放全部节点
+     */
     virtual ~ThreadedBinaryTree();
 
+    /**
+     * @brief 按先序数组建立二叉树
+     * @param pData 指向先序数组的指针，建树后指向数组末尾
+     * @param emptySubTreeValue 表示空子树的哨兵值，默认 -1
+     */
     void create(T *&pData = nullptr , T emptySubTreeValue = -1);
+    /**
+     * @brief 释放全部节点并将根置空
+     */
     void destroy();
 
     //recursive traversal
+    /**
+     * @brief 递归先序遍历输出
+     */
     void preOrder();
+    /**
+     * @brief 递归中序遍历输出
+     */
     void inOrder();
+    /**
+     * @brief 递归后序遍历输出
+     */
     void postOrder();
 
     //threading and traversal
+    /**
+     * @brief 按构造时指定的方式线索化整棵树；空树直接返回
+     */
     void thread();
+    /**
+     * @brief 按已建立的线索遍历整棵树并输出，无需递归
+     */
     void traverse();
 private:
     struct Node{

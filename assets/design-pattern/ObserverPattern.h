@@ -1,6 +1,12 @@
 //============================
 //ObserverPattern.h
 //============================
+/**
+ * @file   ObserverPattern.h
+ * @brief  ObserverPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef OBSERVERPATTERN_H
 #define OBSERVERPATTERN_H
 

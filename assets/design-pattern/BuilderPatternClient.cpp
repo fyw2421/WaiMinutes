@@ -1,6 +1,12 @@
 //============================
 //BuilderPatternClient.cpp
 //============================
+/**
+ * @file   BuilderPatternClient.cpp
+ * @brief  BuilderPatternClient.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #include "BuilderPattern.h"
 
 int main(){

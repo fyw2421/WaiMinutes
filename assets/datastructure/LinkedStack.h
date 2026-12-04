@@ -1,3 +1,9 @@
+/**
+ * @file   LinkedStack.h
+ * @brief  链栈
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 //============================
 //LinkedStack.h
 //链栈
@@ -11,13 +17,40 @@ using namespace std;
 template <typename T>
 class LinkedStack{
 public:
+    /**
+     * @brief 构造空链栈，栈顶指针为 nullptr
+     */
     LinkedStack();
+    /**
+     * @brief 析构，先 clear 再释放剩余节点
+     */
     ~LinkedStack();
+    /**
+     * @brief 压栈（头插）
+     * @param data 入栈数据
+     */
     void push(T data);
+    /**
+     * @brief 弹栈
+     * @return 原栈顶数据；空栈时打印提示并返回 T()
+     */
     T pop();
+    /**
+     * @brief 读取栈顶但不弹出
+     * @return 栈顶数据；空栈时打印提示并返回 T()
+     */
     T getTop();
+    /**
+     * @brief 删除全部节点，栈顶置空
+     */
     void clear();
+    /**
+     * @return 栈为空返回 true
+     */
     bool isEmpty() const;
+    /**
+     * @brief 从栈顶到栈底输出全部数据
+     */
     void print() const;
 private:
     struct Node{

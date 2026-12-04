@@ -912,6 +912,7 @@ fun CameraScreen(
 ## (二) 常见问题及解决方案
 
 ### 1. 问题：用户反复拒绝权限导致功能无法使用
+
 **原因**：未正确处理永久拒绝状态或未提供足够说明  
 **解决方案**：
 - 使用 `shouldShowRequestPermissionRationale()` 区分拒绝类型
@@ -920,6 +921,7 @@ fun CameraScreen(
 - 考虑设计无需该权限的替代功能
 
 ### 2. 问题：在 Android 10+ 上后台定位不工作
+
 **原因**：缺少 ACCESS_BACKGROUND_LOCATION 权限或前台定位权限  
 **解决方案**：
 - 确认已声明和申请了前台定位权限 (ACCESS_FINE_LOCATION/ACCESS_COARSE_LOCATION)
@@ -928,6 +930,7 @@ fun CameraScreen(
 - 验证是否正确处理了位置回调
 
 ### 3. 问题：应用在 Google Play 上架时被拒，理由是权限滥用
+
 **原因**：申请了受限制的权限如短信或通话权限而未被默认处理器授予  
 **解决方案**：
 - 移除不必要的受限制权限
@@ -935,6 +938,7 @@ fun CameraScreen(
 - 使用替代方案：如 SMS Retriever API 用于验证码自动填充
 
 ### 4. 问题：密钥在设备重置后丢失
+
 **原因**：Android Keystore 与设备锁定状态绑定  
 **解决方案**：
 - 理解 Keystore 的行为：当设备锁定（如 PIN、图案、密码）被更改或清除时，存储的密钥将被删除
@@ -943,6 +947,7 @@ fun CameraScreen(
 - 考虑使用基于用户凭据的加密（如用户密码派生的密钥），但需注意安全性
 
 ### 5. 问题：根设备上数据被轻松提取
+
 **原因**：root 设备可以绕过许多安全机制  
 **解决方案**：
 - 使用 SafetyNet Attestation API 或 Play Integrity API 检测设备完整性

@@ -473,6 +473,7 @@ class UserPrefsRepository @Inject constructor(
 ## (二) 测试策略
 
 ### 1. Preferences DataStore 测试
+
 ```kotlin
 @ExperimentalCoroutinesApi
 class UserPrefsRepositoryTest {
@@ -521,6 +522,7 @@ class UserPrefsRepositoryTest {
 ```
 
 ### 2. Proto DataStore 测试
+
 ```kotlin
 @ExperimentalCoroutinesApi
 class ProtoUserPrefsRepositoryTest {
@@ -588,6 +590,7 @@ class ProtoUserPrefsRepositoryTest {
 ## (二) 常见问题及解决方案
 
 ### 1. 问题：DataStore 文件损坏导致启动崩溃
+
 **原因**：意外关机或磁盘错误导致 protobuf 文件损坏  
 **解决方案**：
 - 在 `catch` 块中处理 `CorruptionException` 并提供默认值
@@ -596,6 +599,7 @@ class ProtoUserPrefsRepositoryTest {
 - 使用 `produceMigrations` 参数处理已知的 schema 变更
 
 ### 2. 问题：读取 Flow 没拿到期望的值
+
 **原因**：`data` Flow **要么发射一个值、要么抛异常**，不存在「静默不发射」。实际原因通常是：文件不存在时 Preferences 发的是 `emptyPreferences()`（一个空偏好集，key 全取默认值），而你期望的是 Proto 的 `getDefaultInstance()` 或某个业务默认值。  
 **解决方案**：
 - 业务默认值写在下游 `map` 里给，不要指望 DataStore 替你填
@@ -603,6 +607,7 @@ class ProtoUserPrefsRepositoryTest {
 - 检查是否有其他进程在写入同一文件导致冲突
 
 ### 3. 问题： protobuf 字段号冲突
+
 **原因**：在修改 .proto 文件时分配了重复的字段号  
 **解决方案**：
 - 永远不要重用字段号，即使字段被删除
@@ -611,6 +616,7 @@ class ProtoUserPrefsRepositoryTest {
 - 考虑使用语义化版本管理协议
 
 ### 4. 问题： SharedPreferences 迁移不完整
+
 **原因**：迁移逻辑未处理所有键或数据类型转换错误  
 **解决方案**：
 - 编写单元测试验证迁移逻辑
@@ -619,6 +625,7 @@ class ProtoUserPrefsRepositoryTest {
 - 考虑在迁移过程中记录日志以便调试
 
 ### 5. 问题：频繁更新导致磁盘 I/O 过高
+
 **原因**：DataStore 每次更新都写入磁盘文件  
 **解决方案**：
 - 批量更新多个值而不是频繁单个更新

@@ -1,3 +1,9 @@
+/**
+ * @file   BinaryTree.h
+ * @brief  二叉树
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 //============================
 //BinaryTree.h
 //二叉树
@@ -13,18 +19,50 @@ using namespace std;
 template<typename T>
 class BinaryTree{
 public:
+    /**
+     * @brief 构造空树，根指针为 nullptr
+     */
     BinaryTree();
+    /**
+     * @brief 析构，后序遍历释放全部节点
+     */
     virtual ~BinaryTree();
 
+    /**
+     * @brief 按先序数组建立二叉树（空子树用哨兵值表示）
+     * @param pData 指向先序数组的指针，建树后指向数组末尾
+     * @param emptySubTreeValue 表示空子树的哨兵值，默认 -1
+     */
     void create(T *&pData = nullptr , T emptySubTreeValue = -1);
+    /**
+     * @brief 释放全部节点并将根置空，可重复调用
+     */
     void destroy();
 
+    /**
+     * @brief 输出先序遍历：递归版与非递归版各一行
+     */
     void preOrder();
+    /**
+     * @brief 输出中序遍历：递归版与非递归版各一行
+     */
     void inOrder();
+    /**
+     * @brief 输出后序遍历：递归版与非递归版各一行
+     */
     void postOrder();
 
+    /**
+     * @return 树中节点总数
+     */
     int getSize();
+    /**
+     * @return 树的高度（空树为 0）
+     */
     int getHeight();
+    /**
+     * @return 叶子节点数（左右孩子均为空的节点）
+     */
     int getLeaf(); //lchild and rchild = null
 private:
     struct Node{
@@ -179,6 +217,10 @@ void BinaryTree<T>::__nonRecurInOrder(Node *pRoot){
 
 template<typename T>
 void BinaryTree<T>::__nonRecurPostOrder(Node *pRoot){
+    // 空树不能把 nullptr 压栈，否则下面的 pNode->lChild 会解引用崩溃
+    if( pRoot == nullptr )
+        return;
+
     stack<Node*> nodeStack;
 
     //current node poionter

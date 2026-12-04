@@ -1,25 +1,27 @@
 //============================
 //LazySingletonPattern.h
 //============================
+/**
+ * @file   LazySingletonPattern.h
+ * @brief  LazySingletonPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef SINGLETONPATTERN_H
 #define SINGLETONPATTERN_H
 
 #include<iostream>
-#include<pthread.h>
 using namespace std;
 
-//Lazy Singleton Pattern-set mutex lock(before C++11)
+//Lazy Singleton Pattern-C++11 local static is thread-safe
 class CLazySingleton{
 public:
     static CLazySingleton& getInstance(){
-        pthread_mutex_lock(&mutex);
         static CLazySingleton lazySingleton; //C++11标准下local static对象初始化在多线程条件下安全
-        pthread_mutex_unlock(&mutex);
         return lazySingleton;
     }
     void eat(){ cout<<"I am mutex lock lazy and want to eat"<<endl; }
 private:
-    static pthread_mutex_t mutex;
 private:
     CLazySingleton(){}
     CLazySingleton( const CLazySingleton&){}

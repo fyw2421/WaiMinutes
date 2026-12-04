@@ -1,6 +1,12 @@
 //============================
 //SequenceListTest.cpp
 //============================
+/**
+ * @file   SequenceListTest.cpp
+ * @brief  SequenceListTest.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 
 #include "SequenceList.h"
 

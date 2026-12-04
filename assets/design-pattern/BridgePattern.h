@@ -1,6 +1,12 @@
 //============================
 //BridgePattern.h
 //============================
+/**
+ * @file   BridgePattern.h
+ * @brief  BridgePattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef BRIDGEPATTERN_H
 #define BRIDGEPATTERN_H
 

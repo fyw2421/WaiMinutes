@@ -1,6 +1,12 @@
 //============================
 //Factory Method Pattern-LeiFeng Factory Client
 //============================
+/**
+ * @file   LeiFengFactoryMethodPattern.cpp
+ * @brief  Factory Method Pattern-LeiFeng Factory Client
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #include "LeiFengFactoryMethodPattern.h"
 
 int main(){

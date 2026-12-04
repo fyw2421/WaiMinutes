@@ -315,7 +315,7 @@ class Order3 { public String id; }        // 字符串原样保留
 
 「乱码」几乎都源于同一件事：**字节与字符的转换时字符集没对上**。字节本身没有"中文"的概念，`0xE4 0xBD` 只是三个字节，按 UTF-8 解是一个汉字，按 GBK 解可能是另一个字或乱码。
 
-### 读写都要指定字符集
+### 1. 读写都要指定字符集
 
 ```java
 // 反例：new String(bytes) 用平台默认字符集，服务器换台机器就乱码
@@ -328,7 +328,7 @@ out.write(text.getBytes(StandardCharsets.UTF_8));
 
 **永远用 `StandardCharsets.UTF_8` 常量，不要写字符串 `"UTF-8"`**——后者每次调用都会新建一个对象（因为它不是编译期常量），且写错时只有运行期才发现。
 
-### XML 自己会声明编码
+### 2. XML 自己会声明编码
 
 XML 文档头部可以自带 `encoding`：
 
@@ -349,7 +349,7 @@ XMLStreamReader reader = factory.createXMLStreamReader(
         new InputStreamReader(in, StandardCharsets.UTF_8));
 ```
 
-### Jackson 的字符集
+### 3. Jackson 的字符集
 
 `ObjectMapper` 默认按 UTF-8 处理 JSON 字符串，但**写字节流时要自己保证**：
 
@@ -361,7 +361,7 @@ String json = mapper.writeValueAsString(obj);              // 已是 String
 
 真正需要小心的是**绕过 Jackson 直接拼字节**的路径，比如手工拼 `"Content-Type: application/json;charset=UTF-8"` 却没把请求体编码对。
 
-### BOM 与源文件编码
+### 4. BOM 与源文件编码
 
 **BOM**（字节序标记）是文件开头的隐形字节，很多解析器会把 `ï»¿` 当成内容的一部分，导致第一个字段解析失败。Jackson 有开关可处理：
 

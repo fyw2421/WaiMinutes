@@ -1,6 +1,12 @@
 //============================
 //ThreadedBinaryTreeTest.cpp
 //============================
+/**
+ * @file   ThreadedBinaryTreeTest.cpp
+ * @brief  ThreadedBinaryTreeTest.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 
 #include "ThreadedBinaryTree.h"
 

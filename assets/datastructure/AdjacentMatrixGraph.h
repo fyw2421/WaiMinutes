@@ -1,3 +1,9 @@
+/**
+ * @file   AdjacentMatrixGraph.h
+ * @brief  邻接矩阵图
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 //============================
 //AdjacentMatrixGraph.h
 //邻接矩阵图
@@ -18,7 +24,13 @@ using namespace std;
 
 class AdjacentMatrixGraph{
 public:
+    /**
+     * @brief 构造空图（顶点数/边数为 0，邻接矩阵未分配）
+     */
     AdjacentMatrixGraph();
+    /**
+     * @brief 析构，释放邻接矩阵与访问标记数组
+     */
     ~AdjacentMatrixGraph();
     // 成员里是 vexs / edges / mVisited 三块裸数组：默认拷贝只复制指针，
     // 两个对象析构时会对同一块内存释放两次。显式禁用，需要拷贝时自己实现深拷贝。
@@ -37,10 +49,33 @@ private:
     bool *mVisited;
     MGraph mMatrixGraph;
 public:
+    /**
+     * @brief 由顶点表与边表建立无向图
+     * @param szVexs 顶点名称数组，长度 nVexNum
+     * @param edgeHeadTailVex 边表，每项为 {起点名, 终点名}
+     * @param nVexNum 顶点数
+     * @param nArcNum 边数（无向图每条边在矩阵中对称写两次）
+     */
     void createUDG(string szVexs[],string edgeHeadTailVex[][2],int nVexNum,int nArcNum);  //undirected graph
+    /**
+     * @brief 由顶点表与边表建立有向图
+     * @param szVexs 顶点名称数组，长度 nVexNum
+     * @param edgeHeadTailVex 边表，每项为 {弧尾名, 弧头名}
+     * @param nVexNum 顶点数
+     * @param nArcNum 弧数
+     */
     void createDG(string szVexs[],string edgeHeadTailVex[][2],int nVexNum,int nArcNum);   //directed graph
+    /**
+     * @brief 打印邻接矩阵与各顶点名称
+     */
     void printMatrix();
+    /**
+     * @brief 深度优先遍历：先递归版结果，再非递归版结果（覆盖非连通分量）
+     */
     void DFS();
+    /**
+     * @brief 广度优先遍历整个图（覆盖非连通分量）
+     */
     void BFS();
 private:
     void __createGraph(string szVexs[],string edgeHeadTailVex[][2],int nVexNum,int nArcNum,MGraph &mGraph,Graph_TYPE eGraphType);
@@ -225,6 +260,7 @@ void AdjacentMatrixGraph::__dfs_non_recursive(MGraph mGraph){
     }
 }
 void AdjacentMatrixGraph::__bfs(MGraph mGraph){
+    queue<int> vexQueue;    // BFS 队列，每次遍历重建
     for( auto i = 0 ; i < mGraph.vexnum ; i++ )
         mVisited[ i ] = false;
     for( auto v = 0 ; v < mGraph.vexnum ; v++){

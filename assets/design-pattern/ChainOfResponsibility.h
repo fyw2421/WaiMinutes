@@ -1,6 +1,12 @@
 //============================
 //ChainOfResponsibility.h
 //============================
+/**
+ * @file   ChainOfResponsibility.h
+ * @brief  ChainOfResponsibility.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef CHAINOFRESPONSIBILITY_H
 #define CHAINOFRESPONSIBILITY_H
 

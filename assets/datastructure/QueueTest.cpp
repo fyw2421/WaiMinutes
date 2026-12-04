@@ -1,6 +1,12 @@
 //============================
 //QueueTest.cpp
 //============================
+/**
+ * @file   QueueTest.cpp
+ * @brief  QueueTest.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 
 #define SEQ_QUEUE
 //#define LINKED_QUEUE

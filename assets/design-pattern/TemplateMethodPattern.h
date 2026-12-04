@@ -1,6 +1,12 @@
 //============================
 //TemplateMethodPattern.h
 //============================
+/**
+ * @file   TemplateMethodPattern.h
+ * @brief  TemplateMethodPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef TEMPLATEMETHODPATTERN_H
 #define TEMPLATEMETHODPATTERN_H
 

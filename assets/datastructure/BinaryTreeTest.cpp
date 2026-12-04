@@ -1,6 +1,12 @@
 //============================
 //BinaryTreeTest.cpp
 //============================
+/**
+ * @file   BinaryTreeTest.cpp
+ * @brief  BinaryTreeTest.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 
 #include "BinaryTree.h"
 #include <typeinfo>

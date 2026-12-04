@@ -1,6 +1,12 @@
 //============================
 //MinAdapterPattern.h
 //============================
+/**
+ * @file   MinAdapterPattern.h
+ * @brief  MinAdapterPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef MINADAPTERPATTERN_H
 #define MINADAPTERPATTERN_H
 

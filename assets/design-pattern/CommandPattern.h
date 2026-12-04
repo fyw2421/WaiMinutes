@@ -1,6 +1,12 @@
 //============================
 //CommandPattern.h
 //============================
+/**
+ * @file   CommandPattern.h
+ * @brief  CommandPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef COMMANDPATTERN_H
 #define COMMANDPATTERN_H
 

@@ -26,7 +26,10 @@
   // 而不是抛错让整个脚本失效。
   if (typeof dialog.showModal !== 'function') {
     document.querySelectorAll('.tool-tile').forEach(function (tile) {
-      tile.addEventListener('click', function () {
+      tile.addEventListener('click', function (e) {
+        // 与下面主路径同一判据：修饰键/中键点击保留原生新标签行为，
+        // 否则降级分支会把本该开新标签的点击变成当前页跳转
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         window.location.href = tile.getAttribute('href');
       });
     });

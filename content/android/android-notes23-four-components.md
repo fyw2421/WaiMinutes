@@ -514,6 +514,7 @@ class ArticleRepository @Inject constructor(
 ## (二) 常见问题及解决方案
 
 ### 1. 问题：Activity 泄漏
+
 **原因**：长生命周期对象持有 Activity 的引用  
 **解决方案**：
 - 使用 ViewModel 或 Application 上下文
@@ -522,6 +523,7 @@ class ArticleRepository @Inject constructor(
 - 使用 LeakCanary 检测内存泄漏
 
 ### 2. 问题：Service 被系统杀死
+
 **原因**：系统资源紧张或后台执行限制  
 **解决方案**：
 - 使用前台服务进行关键后台任务
@@ -530,6 +532,7 @@ class ArticleRepository @Inject constructor(
 - 处理 onDestroy 中的重启逻辑
 
 ### 3. 问题：BroadcastReceiver 未收到广播
+
 **原因**：未正确注册、被系统优化或权限不足  
 **解决方案**：
 - 验证 Intent Filter 匹配
@@ -538,6 +541,7 @@ class ArticleRepository @Inject constructor(
 - 使用高优先级广播（需谨慎）
 
 ### 4. 问题：ContentProvider 查询慢
+
 **原因**：缺少索引或查询不当  
 **解决方案**：
 - 为常用查询字段添加数据库索引

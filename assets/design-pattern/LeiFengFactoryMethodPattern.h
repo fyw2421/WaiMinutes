@@ -1,6 +1,12 @@
 //============================
 //Factory Method Pattern-LeiFeng Factory
 //============================
+/**
+ * @file   LeiFengFactoryMethodPattern.h
+ * @brief  Factory Method Pattern-LeiFeng Factory
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef LEIFENGFACTORYMETHODPATTERN_H
 #define LEIFENGFACTORYMETHODPATTERN_H
 

@@ -968,6 +968,13 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
             let oilPrice = parseFloat(document.getElementById('oilPrice').value);
             let fuelValue = parseFloat(document.getElementById('fuelValue').value);
 
+            // 极端输入（如油价 1e-308 配金额 1e308）会算出 Infinity/NaN，
+            // toFixed 会把 "Infinity" 直接写进仪表盘，超量提示也恒为真 —— 非有限值一律按无效输入处理
+            if (!isFinite(oilPrice) || !isFinite(fuelValue) || oilPrice <= 0 || fuelValue <= 0) {
+                resetGauge();
+                return;
+            }
+
             let fuelLiters, percent, displayAmount;
             const curMode = getMode();
 
@@ -1103,6 +1110,10 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
             for (let d = 1; d <= total; d++) {
                 let span = document.createElement('span');
                 span.setAttribute('data-day', d);
+                // 日期格必须能用键盘选：可聚焦 + 按钮语义，读屏只念数字所以补 aria-label
+                span.setAttribute('tabindex', '0');
+                span.setAttribute('role', 'button');
+                span.setAttribute('aria-label', (calMonth + 1) + '月' + d + '日');
                 let cls = '';
                 if (d === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear()) cls += ' today';
                 if (selectedDate && d === selectedDate.getDate() && calMonth === selectedDate.getMonth() && calYear === selectedDate.getFullYear()) cls += ' selected';
@@ -1175,7 +1186,7 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
         // 焦点陷阱：对话框打开时 Tab 应在框内循环，不该跑到背后的卡片上
         document.getElementById('calMask').addEventListener('keydown', function(e) {
             if (e.key !== 'Tab') return;
-            const focusables = this.querySelectorAll('button');
+            const focusables = this.querySelectorAll('button, [data-day]');
             if (!focusables.length) return;
             const first = focusables[0];
             const last = focusables[focusables.length - 1];
@@ -1200,7 +1211,7 @@ const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四
             }
             if (e.key === 'Enter' || e.key === ' ') {
                 let el = e.target;
-                if (el.classList.contains('clickable') || el.classList.contains('date-btn')) {
+                if (el.classList.contains('clickable') || el.classList.contains('date-btn') || el.hasAttribute('data-day')) {
                     e.preventDefault();
                     el.click();
                 }

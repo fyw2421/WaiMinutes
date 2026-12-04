@@ -371,7 +371,9 @@ Write-Host @"
 # 任何一处漏改都不会报错，只会让用户在不同入口看到不同的排列。
 $orderCheck = @'
 $expected = @('软件配置','产品手册','数据结构','设计模式','Git 速查','C++ 笔记','JavaScript','TypeScript','Android','Java','Markdown')
-$toml = Get-Content (Join-Path $PWD 'hugo.toml') -Raw
+# 用 $repo 而不是 $PWD：本段经 Invoke-Expression 执行，$PWD 是调用者的当前目录，
+# 从仓库外调用会拼出错误的路径（且 $ErrorActionPreference=Stop 会直接中止脚本）
+$toml = Get-Content (Join-Path $repo 'hugo.toml') -Raw
 $menuNames = [regex]::Matches($toml, "name\s*=\s*'([^']+)'\s*\r?\n\s*parent\s*=\s*'专题'[\s\S]*?weight\s*=\s*(\d+)") |
             Sort-Object { [int]$_.Groups[2].Value } | ForEach-Object { $_.Groups[1].Value }
 if (($menuNames -join '|') -eq ($expected -join '|')) {
@@ -381,7 +383,7 @@ if (($menuNames -join '|') -eq ($expected -join '|')) {
   Write-Warn2 '     实际：' + ($menuNames -join ' / ')
 }
 $tagW = @{}
-Get-ChildItem (Join-Path $PWD 'content\tags') -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+Get-ChildItem (Join-Path $repo 'content\tags') -Directory -ErrorAction SilentlyContinue | ForEach-Object {
   $f = Join-Path $_.FullName '_index.md'
   if (Test-Path $f) {
     $m = [regex]::Match((Get-Content $f -Raw), 'weight:\s*(\d+)')

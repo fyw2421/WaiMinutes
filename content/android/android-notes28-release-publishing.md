@@ -141,6 +141,7 @@ android {
    - 即使丢失上传密钥也可以通过 Google 恢复
 
 ## (二) 签名配置示例
+
 ```kotlin
 android {
     signingConfigs {
@@ -182,6 +183,7 @@ android {
 # 四、构建和打包
 
 ## (一) 生产构建流程
+
 ```bash
 # 清理构建缓存（可选但推荐）
 ./gradlew clean
@@ -230,6 +232,7 @@ android {
 ## (三) 多渠道打包
 
 ### 1. 使用产品风味（适用于渠道数较少）
+
 ```kotlin
 // 已在产品风味中定义的渠道会自动生成对应的变种
 // 构建命令：./gradlew assembleRelease
@@ -300,6 +303,7 @@ wandoujia
    - 可以绕过公共应用商店限制
 
 ## (二) 内部测试流程
+
 ```text
 1. 构建内测版本
    ./gradlew assembleGoogleplayRelease
@@ -345,6 +349,7 @@ wandoujia
 ## (二) 生产发布前检查清单
 
 ### 1. 技术检查
+
 - [ ] 使用生产签名而非调试签名
 - [ ] 禁用调试属性（debuggable=false）
 - [ ] 启用代码压缩和资源压缩（isMinifyEnabled=true）
@@ -355,6 +360,7 @@ wandoujia
 - [ ] 验证 HTTPS 使用和网络安全配置
 
 ### 2. 功能检查
+
 - [ ] 所有核心功能在目标设备上正常工作
 - [ ] 关键用户路径可完成（如登录、搜索、购买）
 - [ ] 适配不同屏幕尺寸和方向
@@ -364,6 +370,7 @@ wandoujia
 - [ ] 权限申请合理且有解释
 
 ### 3. 性能检查
+
 - [ ] 启动时间符合预期（冷启动 < 2s）
 - [ ] 关键场景帧率稳定（掉帧 < 2%）
 - [ ] 内存使用在合理范围内（< 150MB）
@@ -371,6 +378,7 @@ wandoujia
 - [ ] 网络请求合理且有缓存策略
 
 ### 4. 法律和合规检查
+
 - [ ] 隐私政策已更新并可见
 - [ ] 服务条款符合当地法律
 - [ ] 儿童隐私保护（如适用）符合 COPPA/GDPR
@@ -382,6 +390,7 @@ wandoujia
 ## (一) 崩溃和异常监控
 
 ### 1. Firebase Crashlytics 集成
+
 ```kotlin
 // 添加依赖
 dependencies {
@@ -417,6 +426,7 @@ fun logError(message: String, fatal: Boolean = false) {
 ```
 
 ### 2. 自定义崩溃上报
+
 ```kotlin
 // 未捕获异常处理器
 class CrashHandler : Thread.UncaughtExceptionHandler {
@@ -454,6 +464,7 @@ class MyApplication : Application() {
 ## (二) 性能监控
 
 ### 1. Firebase Performance Monitoring
+
 ```kotlin
 // 添加依赖
 dependencies {
@@ -482,6 +493,7 @@ fun traceNetworkRequest() {
 ```
 
 ### 2. 自定义性能埋点
+
 ```kotlin
 object AppMetrics {
     private const val PREF_FILE = "app_metrics"
@@ -516,6 +528,7 @@ object AppMetrics {
 ## (三) 用户反馈收集
 
 ### 1. 应用内反馈机制
+
 ```kotlin
 @Composable
 fun FeedbackDialog(
@@ -560,6 +573,7 @@ fun FeedbackDialog(
 ```
 
 ### 2. 第三方反馈平台
+
 - **UserVoice**：专业的用户反馈和支持平台
 - **Helpshift**：应用内客服和反馈解决方案
 - **Instabug**：错误报告、用户反馈和应用内测试
@@ -570,6 +584,7 @@ fun FeedbackDialog(
 ## (一) 应用商店排名因素
 
 ### 1. Google Play 排名因素
+
 1. **标题和描述中的关键词**
 2. **下载量和下载速度**
 3. **用户评分和评价数量**
@@ -593,6 +608,7 @@ fun FeedbackDialog(
 ## (二) 优化策略
 
 ### 1. 标题和图标优化
+
 ```text
 标题优化原则：
 - 前置核心关键词（前 3-5 个字符最重要）
@@ -609,6 +625,7 @@ fun FeedbackDialog(
 ```
 
 ### 2. 描述优化
+
 ```text
 描述结构建议：
 1. 开篇黄金段落（前 3 行）：核心价值卖点 + 关键词
@@ -627,6 +644,7 @@ fun FeedbackDialog(
 ```
 
 ### 3. 截图和预览视频
+
 ```text
 截图优化：
 - 第一张截图必须展示核心价值 proposition
@@ -645,6 +663,7 @@ fun FeedbackDialog(
 ```
 
 ### 4. 评价和评分管理
+
 ```text
 获取好评策略：
 - 在用户完成关键任务后适时请求评分
@@ -821,6 +840,7 @@ class AppConfig @Inject constructor(
 ```
 
 ### 1. 使用 GitHub Actions 示例
+
 ```yaml
 name: Android CI/CD
 
@@ -884,6 +904,7 @@ jobs:
 ```
 
 ## (二) 自动化版本号递增
+
 ```kotlin
 // 在 gradle.properties 中
 VERSION_MAJOR=1
@@ -933,6 +954,7 @@ tasks.register("incrementVersionCode") {
 ## (一) 商店审核被拒绝
 
 ### 1. 常见原因及解决方案
+
 ```text
 1. 功能不符合描述：
    - 确保应用描述准确反映实际功能
@@ -963,6 +985,7 @@ tasks.register("incrementVersionCode") {
 ## (二) 发布后崩溃率升高
 
 ### 1. 调试步骤
+
 ```text
 1. 查看崩溃堆栈：
    - 确定是哪个版本引入的问题
@@ -987,6 +1010,7 @@ tasks.register("incrementVersionCode") {
 ## (三) 下载量或用户留存下降
 
 ### 1. 调查方向
+
 ```text
 1. 用户反馈分析：
    - 查看应用商店评价和评论

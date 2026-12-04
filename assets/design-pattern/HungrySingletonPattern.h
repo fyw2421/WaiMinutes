@@ -1,6 +1,12 @@
 //============================
 //HungrySingletonPattern.h
 //============================
+/**
+ * @file   HungrySingletonPattern.h
+ * @brief  HungrySingletonPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef HUNGRYSINGLETONPATTERN_H
 #define HUNGRYSINGLETONPATTERN_H
 

@@ -1,6 +1,12 @@
 //============================
 //Factory Method Pattern
 //============================
+/**
+ * @file   FactoryMethodPattern.h
+ * @brief  Factory Method Pattern
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef FACTORYMETHODPATTERN_H
 #define FACTORYMETHODPATTERN_H
 

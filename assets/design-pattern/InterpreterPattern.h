@@ -1,6 +1,12 @@
 //============================
 //InterpreterPattern.h
 //============================
+/**
+ * @file   InterpreterPattern.h
+ * @brief  InterpreterPattern.h
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #ifndef INTERPRETERPATTERN_H
 #define INTERPRETERPATTERN_H
 

@@ -1,6 +1,12 @@
 //============================
 //MementoPatternClient.cpp
 //============================
+/**
+ * @file   MementoPatternClient.cpp
+ * @brief  MementoPatternClient.cpp
+ * @note   教学示例代码，需 C++11 及以上编译
+ */
+
 #include "MementoPattern.h"
 
 int main(){
